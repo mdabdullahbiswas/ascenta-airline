@@ -1,0 +1,8 @@
+{
+  "description": "Futuristic airline ticketing with 3D seat selection and booking.",
+  "entry": "client/dist/index.html",
+  "name": "Ascenta Airline",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "ascenta-airline"
+}

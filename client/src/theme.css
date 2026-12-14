@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-sans: "Outfit", "Hind Siliguri", system-ui, sans-serif;
+}
+
+/* Ascenta is a dark-blue premium brand: dark is the default identity, and
+   the header toggle flips the whole page to a light ice-blue theme. The
+   toggle sets data-theme on <html>; both palettes are plain CSS variables
+   so every surface follows without a reload. */
+:root {
+  color-scheme: dark;
+  --bg: #050f27;
+  --bg-deep: #03081a;
+  --surface: #0a1c44;
+  --surface-2: #0e2658;
+  --glass: rgba(16, 42, 94, 0.55);
+  --text: #eef3ff;
+  --dim: #aebadd;
+  --faint: #7e90c4;
+  --border: rgba(140, 175, 255, 0.22);
+  --accent: #38bdf8;
+  --accent-2: #ffb020;
+  --on-accent: #04122e;
+  --danger: #fb7185;
+  --ok: #34d399;
+  --radius: 16px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #e8eefb;
+  --bg-deep: #d7e2f7;
+  --surface: #ffffff;
+  --surface-2: #eef3ff;
+  --glass: rgba(255, 255, 255, 0.72);
+  --text: #0b1c3f;
+  --dim: #43568a;
+  --faint: #7183ad;
+  --border: rgba(30, 64, 140, 0.18);
+  --accent: #0284c7;
+  --accent-2: #d97706;
+  --on-accent: #ffffff;
+  --danger: #e11d48;
+  --ok: #059669;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  /* Page scrolls as a normal document — nothing here may lock overflow,
+     the Muse iframe depends on the document itself scrolling. */
+  overflow-x: hidden;
+}
+
+:root[data-lang="bn"] body {
+  font-family: "Hind Siliguri", "Outfit", system-ui, sans-serif;
+}
+
+/* Phone tap targets: at least 32px tall. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rise-in {
+  animation: rise-in 0.45s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise-in { animation: none; }
+}
